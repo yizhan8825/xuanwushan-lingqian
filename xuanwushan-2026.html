@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年玄武山佛祖在线灵签</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'SimSun', '宋体', serif;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 50%, #B22222 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255,215,0,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,215,0,0.1) 0%, transparent 50%);
+            background-size: 100% 100%;
+            opacity: 0.5;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 页面标题 */
+        .main-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .title-text {
+            font-size: 42px;
+            color: #FFD700;
+            text-shadow: 
+                3px 3px 6px rgba(0,0,0,0.8),
+                0 0 30px rgba(255,215,0,0.6),
+                0 0 50px rgba(255,215,0,0.4);
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: 'KaiTi', '楷体', serif;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: #FFF;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+        
+        /* 表单卡片 */
+        .form-card {
+            background: rgba(255, 248, 240, 0.95);
+            border: 3px solid #FFD700;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700);
+            border-radius: 15px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+        
+        .field-label {
+            font-size: 20px;
+            color: #8B0000;
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .required {
+            color: #FF0000;
+            margin-left: 5px;
+        }
+        
+        .form-input,
+        .form-textarea,
+        .form-date {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #DC143C;
+            border-radius: 8px;
+            background: #FFF8DC;
+            color: #333;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-date:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 15px rgba(255,215,0,0.5);
+        }
+        
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .radio-label {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            color: #333;
+            cursor: pointer;
+        }
+        
+        .radio-label input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        .error-message {
+            color: #FF0000;
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        /* 按钮样式 */
+        .btn-primary {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 18px 40px;
+            font-size: 26px;
+            background: linear-gradient(135deg, #DC143C 0%, #8B0000 100%);
+            color: #FFD700;
+            border: 3px solid #FFD700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            transition: all 0.3s;
+            font-family: 'KaiTi', '楷体', serif;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+        }
+        
+        .privacy-notice {
+            text-align: center;
+            color: #FFF;
+            font-size: 14px;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+        
+        /* 用户信息显示 */
+        .user-info-bar {
+            background: rgba(255, 248, 240, 0.95);
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .user-info-text {
+            font-size: 18px;
+            color: #8B0000;
+            line-height: 1.8;
+        }
+        
+        .btn-edit {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 20px;
+            font-size: 16px;
+            background: #FFD700;
+            color: #8B0000;
+            border: 2px solid #8B0000;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* 签筒区域 */
+        .stick-area {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .stick-container {
+            width: 220px;
+            height: 280px;
+            margin: 0 auto 30px;
+            background: linear-gradient(to bottom, #8B4513 0%, #654321 100%);
+            border-radius: 15px 15px 60% 60%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stick-container::before {
+            content: '佛祖灵签';
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #FFD700;
+            font-size: 22px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            font-family: 'KaiTi', '楷体', serif;
+        }
+        
+        .sticks {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 180px;
+        }
+        
+        .stick {
+            position: absolute;
+            width: 6px;
+            height: 150px;
+            background: linear-gradient(to right, #D2691E 0%, #CD853F 50%, #8B4513 100%);
+            border-radius: 3px;
+            bottom: 0;
+        }
+        
+        .shake .stick {
+            animation: shakeStick 0.7s ease-in-out;
+        }
+        
+        @keyframes shakeStick {
+            0%, 100% { transform: translateY(0) rotate(var(--rotation)); }
+            15% { transform: translateY(-30px) rotate(calc(var(--rotation) + 20deg)); }
+            30% { transform: translateY(-20px) rotate(calc(var(--rotation) - 20deg)); }
+            45% { transform: translateY(-25px) rotate(calc(var(--rotation) + 15deg)); }
+            60% { transform: translateY(-15px) rotate(calc(var(--rotation) - 15deg)); }
+            75% { transform: translateY(-20px) rotate(calc(var(--rotation) + 10deg)); }
+            90% { transform: translateY(-10px) rotate(calc(var(--rotation) - 10deg)); }
+        }
+        
+        .btn-shake {
+            padding: 20px 70px;
+            font-size: 32px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #8B0000;
+            border: 4px solid #FFF;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: all 0.3s;
+            font-family: 'KaiTi', '楷体', serif;
+        }
+        
+        .btn-shake:hover:not(:disabled) {
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+        
+        .btn-shake:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        /* 解签结果卡片 */
+        .result-scroll {
+            display: none;
+            background: rgba(255, 248, 240, 0.98);
+            border: 4px solid #FFD700;
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+            position: relative;
+            animation: scrollUnfold 0.8s ease-out;
+        }
+        
+        .result-scroll.show {
+            display: block;
+        }
+        
+        @keyframes scrollUnfold {
+            from {
+                opacity: 0;
+                transform: scaleY(0.3) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scaleY(1) translateY(0);
+            }
+        }
+        
+        .result-scroll::before,
+        .result-scroll::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+        }
+        
+        .result-scroll::before {
+            top: 0;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .result-scroll::after {
+            bottom: 0;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .sign-header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 3px solid #FFD700;
+            margin-bottom: 30px;
+        }
+        
+        .sign-number {
+            font-size: 38px;
+            color: #DC143C;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: 'KaiTi', '楷体', serif;
+        }
+        
+        .sign-title {
+            font-size: 26px;
+            color: #8B0000;
+            margin-bottom: 15px;
+        }
+        
+        .sign-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #8B0000;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .sign-poem {
+            background: rgba(255,215,0,0.15);
+            border-left: 5px solid #DC143C;
+            padding: 25px;
+            margin: 25px 0;
+            font-size: 22px;
+            line-height: 2.2;
+            text-align: center;
+            color: #8B0000;
+            font-family: 'KaiTi', '楷体', serif;
+            white-space: pre-line;
+        }
+        
+        .sign-section {
+            margin: 25px 0;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #DC143C;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 5px solid #FFD700;
+            font-family: 'KaiTi', '楷体', serif;
+        }
+        
+        .section-content {
+            padding: 15px 20px;
+            background: rgba(255,215,0,0.1);
+            border-radius: 10px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .fortune-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .fortune-item {
+            background: rgba(255,215,0,0.15);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #FFD700;
+        }
+        
+        .fortune-label {
+            font-weight: bold;
+            color: #DC143C;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .fortune-text {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .sign-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #FFD700;
+            color: #8B0000;
+            font-size: 18px;
+            font-family: 'KaiTi', '楷体', serif;
+        }
+        
+        /* 操作按钮组 */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-secondary {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: 2px solid #FFD700;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-family: 'KaiTi', '楷体', serif;
+        }
+        
+        .btn-again {
+            background: linear-gradient(135deg, #DC143C 0%, #8B0000 100%);
+            color: #FFD700;
+        }
+        
+        .btn-save {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #8B0000;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* 加载动画 */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .loading.show {
+            display: flex;
+        }
+        
+        .loading-content {
+            text-align: center;
+        }
+        
+        .loading-icon {
+            width: 80px;
+            height: 80px;
+            border: 5px solid #FFD700;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: #FFD700;
+            font-size: 24px;
+            margin-top: 20px;
+            font-family: 'KaiTi', '楷体', serif;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .title-text {
+                font-size: 28px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .form-card {
+                padding: 20px;
+            }
+            
+            .btn-primary {
+                font-size: 22px;
+                padding: 15px 30px;
+            }
+            
+            .btn-shake {
+                font-size: 26px;
+                padding: 15px 50px;
+            }
+            
+            .sign-number {
+                font-size: 30px;
+            }
+            
+            .sign-poem {
+                font-size: 18px;
+            }
+            
+            .fortune-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div class="loading" id="loading">
+        <div class="loading-content">
+            <div class="loading-icon"></div>
+            <div class="loading-text">祈福中...</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 页面一：弟子信息填写页 -->
+        <div class="page active" id="formPage">
+            <div class="main-title">
+                <div class="title-text">🏯 2026年玄武山佛祖在线灵签 🏯</div>
+                <div class="subtitle">弟子祈福登记</div>
+            </div>
+            
+            <form id="discipleForm">
+                <div class="form-card">
+                    <label class="field-label">
+                        弟子姓名<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        class="form-input" 
+                        id="name" 
+                        name="name"
+                        placeholder="请输入您的真实姓名"
+                        maxlength="20"
+                    >
+                    <div class="error-message" id="nameError">请输入您的姓名</div>
+                </div>
+                
+                <div class="form-card">
+                    <label class="field-label">
+                        性别<span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="男" checked>
+                            男
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="女">
+                            女
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-card">
+                    <label class="field-label">
+                        现居地址<span class="required">*</span>
+                    </label>
+                    <textarea 
+                        class="form-textarea" 
+                        id="address" 
+                        name="address"
+                        placeholder="请输入您的详细住址"
+                        maxlength="100"
+                    ></textarea>
+                    <div class="error-message" id="addressError">请输入您的现居地址</div>
+                </div>
+                
+                <div class="form-card">
+                    <label class="field-label">
+                        出生年月日<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="date" 
+                        class="form-date" 
+                        id="birthday" 
+                        name="birthday"
+                        min="1900-01-01"
+                        max="2026-12-31"
+                    >
+                    <div class="error-message" id="birthdayError">请选择您的出生日期</div>
+                </div>
+                
+                <button type="submit" class="btn-primary">🙏 诚心祈福 开始抽签 🙏</button>
+            </form>
+            
+            <div class="privacy-notice">
+                📌 本信息仅用于本次祈福抽签，数据仅保存在您的设备中，隐私安全有保障
+            </div>
+        </div>
+
+        <!-- 页面二：抽签解签页 -->
+        <div class="page" id="signPage">
+            <div class="main-title">
+                <div class="title-text">🏯 2026年玄武山佛祖在线灵签 🏯</div>
+            </div>
+            
+            <div class="user-info-bar">
+                <div class="user-info-text" id="userInfo"></div>
+                <button class="btn-edit" onclick="editInfo()">✏️ 修改祈福信息</button>
+            </div>
+            
+            <div class="stick-area">
+                <div class="stick-container" id="stickContainer">
+                    <div class="sticks" id="sticksGroup"></div>
+                </div>
+                <button class="btn-shake" id="shakeBtn" onclick="drawSign()">诚心摇签</button>
+            </div>
+            
+            <div class="result-scroll" id="resultScroll">
+                <div class="sign-header">
+                    <div class="sign-number" id="signNumber"></div>
+                    <div class="sign-title" id="signTitle"></div>
+                    <div class="sign-badges">
+                        <span class="badge" id="signType"></span>
+                        <span class="badge" id="signZodiac"></span>
+                    </div>
+                </div>
+                
+                <div class="sign-poem" id="signPoem"></div>
+                
+                <div class="sign-section">
+                    <div class="section-title">📿 卦象解析</div>
+                    <div class="section-content" id="signDivination"></div>
+                </div>
+                
+                <div class="sign-section">
+                    <div class="section-title">🙏 详细解签</div>
+                    <div class="fortune-grid">
+                        <div class="fortune-item">
+                            <div class="fortune-label">家宅</div>
+                            <div class="fortune-text" id="fortuneHome"></div>
+                        </div>
+                        <div class="fortune-item">
+                            <div class="fortune-label">岁君</div>
+                            <div class="fortune-text" id="fortuneYear"></div>
+                        </div>
+                        <div class="fortune-item">
+                            <div class="fortune-label">生意</div>
+                            <div class="fortune-text" id="fortuneBusiness"></div>
+                        </div>
+                        <div class="fortune-item">
+                            <div class="fortune-label">婚姻</div>
+                            <div class="fortune-text" id="fortuneMarriage"></div>
+                        </div>
+                        <div class="fortune-item">
+                            <div class="fortune-label">谋望</div>
+                            <div class="fortune-text" id="fortuneWish"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sign-footer">
+                    玄武山元山寺 · 佛祖灵签 · 诚心则灵
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn-secondary btn-again" onclick="drawSign()">🔄 再摇一签</button>
+                    <button class="btn-secondary btn-save" onclick="saveSign()">💾 保存签文</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 生成签筒中的签
+        const sticksGroup = document.getElementById('sticksGroup');
+        for (let i = 0; i < 15; i++) {
+            const stick = document.createElement('div');
+            stick.className = 'stick';
+            const rotation = (i - 7) * 7 + (Math.random() - 0.5) * 8;
+            const left = 5 + i * 6;
+            stick.style.cssText = `--rotation: ${rotation}deg; left: ${left}%; transform: rotate(${rotation}deg);`;
+            sticksGroup.appendChild(stick);
+        }
+
+        // 51签完整数据
+        const signs = [
+            {num: 1, title: '宋太祖登基', poem: '飞龙变化喜逢时\n此日升腾果遂期\n某望求财皆得利\n求官进职更无疑', type: '上上', divination: '吉胜无疑', zodiac: '申猴', home: '三阳交泰', year: '飞龙变化', business: '秋冬利厚', marriage: '天配良缘', wish: '终可成功'},
+            {num: 2, title: '薛仁贵困白虎关', poem: '入户须防狗\n登山遇虎狼\n西施身不洁\n人被四围藏', type: '中下', divination: '循而复吉', zodiac: '未羊', home: '防灾疾', year: '虚惊一场', business: '正道经营', marriage: '有阻隔', wish: '宜从正道'},
+            {num: 3, title: '孟日红寻夫', poem: '时凶遇太平\n门中井水清\n昌荣如日月\n夜郎遇文星', type: '大吉', divination: '如鱼化龙', zodiac: '午马', home: '灾去财旺', year: '否极泰来', business: '秋冬利享通', marriage: '速说成', wish: '有贵人助'},
+            {num: 4, title: '黄巢出寨', poem: '有盒原无剑\n劳心弄一场\n家中多怪异\n一犬吠三羊', type: '中平', divination: '花木遭风', zodiac: '巳蛇', home: '防微疲', year: '借风得力', business: '秋后有利', marriage: '远方成', wish: '四七月成'},
+            {num: 5, title: '苏东坡游江', poem: '威武逞英雄\n时享运也通\n鹿行方见马\n遇贵喜重重', type: '大吉', divination: '顺水行舟', zodiac: '辰龙', home: '喜气盈门', year: '舟行风顺', business: '四海通达', marriage: '百说百合', wish: '秋后成功'},
+            {num: 6, title: '王昭君和番', poem: '独步两重山\n孤恋转又翻\n长江无信锂\n佳人去不返', type: '中下', divination: '如鸟失群', zodiac: '卯兔', home: '宜安拜', year: '鸳鸯阻隔', business: '秋冬转好', marriage: '不成年命不合', wish: '不可执僻'},
+            {num: 7, title: '韩信得志', poem: '风起见云生\n时享运也通\n八龙交会日\n方遇宝花缘', type: '中平', divination: '枯木逢春', zodiac: '寅虎', home: '勿听闲言', year: '枯木逢春', business: '秋冬兴隆', marriage: '佳人在远方', wish: '三五月成'},
+            {num: 8, title: '韩文公冻雪', poem: '水浅孤舟涸\n风寒马不前\n故人相别去\n唱只鹧鸪天', type: '下下', divination: '破船上滩', zodiac: '丑牛', home: '宜奉祀', year: '破船上滩', business: '谨慎用智', marriage: '不可成就', wish: '托人帮助'},
+            {num: 9, title: '四太子伐中原', poem: '舟戏长江水\n风在浪更涛\n大蛇侵户俑\n五鬼弄刀枪', type: '中平', divination: '兰菊芬菲', zodiac: '子鼠', home: '家和万事成', year: '兰菊芬芳', business: '秋后利倍浓', marriage: '待月圆', wish: '秋冬成功'},
+            {num: 10, title: '甘罗十二为丞相', poem: '哇在井中鸣\n无影但闻声\n月牢在底下\n有影又无形', type: '中下', divination: '虑而即行', zodiac: '亥猪', home: '防贼厄', year: '辛苦为谁甜', business: '谨慎见利取', marriage: '莫听旁人言', wish: '勿往外谋'},
+            {num: 11, title: '武吉卖柴', poem: '红日当天照\n光辉遍四方\n纤毫皆照见\n福禄降祯祥', type: '大吉', divination: '如日之升', zodiac: '戌狗', home: '喜气盈门', year: '如日之升', business: '利路亨通', marriage: '有缘千里合', wish: '贵人扶助'},
+            {num: 12, title: '襄王幢子', poem: '扬花遭风飘\n小船出海摇\n心高志气短\n百事莫心焦', type: '中下', divination: '扬花遭风', zodiac: '酉鸡', home: '防口舌', year: '扬花遭风', business: '宜守旧', marriage: '难成', wish: '宜缓不宜急'},
+            {num: 13, title: '吕蒙政两世姻缘', poem: '脱衣换锦喜洋洋\n万物逢春喜气扬\n自此门庭多吉庆\n房中琴瑟乐未央', type: '大吉', divination: '脱衣换锦', zodiac: '申猴', home: '多吉庆', year: '脱衣换锦', business: '利路大开', marriage: '琴瑟和鸣', wish: '万事如意'},
+            {num: 14, title: '夏得海投文', poem: '龙蛇混杂在今朝\n黑白分明路一条\n若得贵人来指引\n前程万里任逍遥', type: '中平', divination: '龙蛇混杂', zodiac: '未羊', home: '平安', year: '龙蛇混杂', business: '平稳', marriage: '有缘无分', wish: '贵人指引'},
+            {num: 15, title: '诸葛亮出身', poem: '旭日东升万里光\n谋为果决显华章\n贵人指引前程路\n直上青云步步高', type: '大吉', divination: '旭日东升', zodiac: '午马', home: '昌盛', year: '旭日东升', business: '兴隆', marriage: '天作之合', wish: '果决成功'},
+            {num: 16, title: '关公带嫂秉烛待旦', poem: '浊油点灯光不明\n重囚望赦盼佳音\n若得贵人来搭救\n拨开云雾见青天', type: '下下', divination: '浊油点灯', zodiac: '巳蛇', home: '防是非', year: '浊油点灯', business: '艰难', marriage: '难成', wish: '难有结果'},
+            {num: 17, title: '王省就亲', poem: '枯树生枝发新苗\n一牛二尾路迢迢\n若得家人来团聚\n吉星高照福门耀', type: '中平', divination: '枯树生枝', zodiac: '辰龙', home: '宜团聚', year: '枯树生枝', business: '平稳', marriage: '迟则成', wish: '有转机'},
+            {num: 18, title: '董卓收吕布', poem: '乌云盖月暗无光\n蟾宫捉兔枉徒劳\n若听旁人闲言语\n反惹是非起祸殃', type: '中下', divination: '乌云盖月', zodiac: '卯兔', home: '防小人', year: '乌云盖月', business: '谨慎', marriage: '难成', wish: '勿听闲言'},
+            {num: 19, title: '苏秦六国封相', poem: '万物逢春气象新\n桃红柳绿映芳辰\n贵人指引前程路\n步步高升做贵人', type: '上上', divination: '万物逢春', zodiac: '寅虎', home: '福禄双全', year: '万物逢春', business: '大利', marriage: '百年好合', wish: '步步高升'},
+            {num: 20, title: '曹操下江南', poem: '破船下滩险象生\n狂风巨浪阻行程\n若不回头归故里\n恐遭灭顶祸临身', type: '下下', divination: '破船下滩', zodiac: '丑牛', home: '防祸灾', year: '破船下滩', business: '亏本', marriage: '难成', wish: '宜回头'},
+            {num: 21, title: '上帝收龟精', poem: '一人持一笔\n逢午好登科\n鹏程千万里\n直上九霄云', type: '大吉', divination: '如鲲化鹏', zodiac: '子鼠', home: '人旺财兴', year: '如鲲化鹏', business: '五六月起利', marriage: '速成', wish: '一举成名'},
+            {num: 22, title: '岳飞枪挑小梁王', poem: '凤鸣歧山兆吉祥\n将军得胜喜洋洋\n千军万马齐拥护\n直上青云做栋梁', type: '大吉', divination: '凤鸣歧山', zodiac: '亥猪', home: '平安', year: '凤鸣歧山', business: '兴隆', marriage: '美满', wish: '得胜回朝'},
+            {num: 23, title: '颜回短寿为圣', poem: '花开遭风落尘埃\n啖河止渴枉费怀\n若问前程凶与吉\n安分守己免祸灾', type: '下下', divination: '花开遭风', zodiac: '戌狗', home: '防短寿', year: '花开遭风', business: '清淡', marriage: '难成', wish: '安分守己'},
+            {num: 24, title: '唐明皇游月宫', poem: '吉庆分明喜气生\n风云际会好前程\n贵人指引登云路\n直上九霄万里程', type: '上上', divination: '吉庆分明', zodiac: '酉鸡', home: '吉庆', year: '风云际会', business: '大利', marriage: '天配', wish: '直上九霄'},
+            {num: 25, title: '郭巨埋儿赐黄金', poem: '铁镜重磨光又明\n拨开云雾见青天\n从前过失皆改过\n福寿双全乐无边', type: '中平', divination: '铁镜重磨', zodiac: '申猴', home: '福寿双全', year: '铁镜重磨', business: '平稳', marriage: '美满', wish: '改过自新'},
+            {num: 26, title: '姜太公遇文王', poem: '新月如弓上九霄\n时来运转乐逍遥\n贵人指引前程路\n大展宏图步步高', type: '大吉', divination: '新月如弓', zodiac: '未羊', home: '兴旺', year: '新月如弓', business: '利路通', marriage: '有缘', wish: '遇贵人'},
+            {num: 27, title: '岳飞风波亭受害', poem: '龙入蛇穴险象生\n泥中取禽枉费心\n若不早归安故里\n恐遭刑戮祸临身', type: '中下', divination: '龙入蛇穴', zodiac: '午马', home: '防刑戮', year: '龙入蛇穴', business: '艰难', marriage: '难成', wish: '宜早归'},
+            {num: 28, title: '吴春女为王后', poem: '一鹿伴羊日\n家中得安排\n珍珠帘下立\n清净得光辉', type: '大吉', divination: '万物逢春', zodiac: '巳蛇', home: '喜庆', year: '万物逢春', business: '兴隆', marriage: '速下聘', wish: '遂心如意'},
+            {num: 29, title: '郭子仪拜寿', poem: '花木逢春喜气扬\n春来花发满庭芳\n一门五福皆昌盛\n福禄寿禧喜洋洋', type: '上上', divination: '花木逢春', zodiac: '辰龙', home: '五福昌盛', year: '花木逢春', business: '大利', marriage: '美满', wish: '家门兴旺'},
+            {num: 30, title: '王可居休妻', poem: '夜雨欺花损容颜\n玉镜尘埃暗无光\n若得良人来拂拭\n重圆破镜喜洋洋', type: '中平', divination: '夜雨欺花', zodiac: '卯兔', home: '重圆破镜', year: '夜雨欺花', business: '平稳', marriage: '重修旧好', wish: '良人拂拭'},
+            {num: 31, title: '打北齐秦家比械', poem: '乌云盖月暗无光\n四路虚险路茫茫\n若得贵人来指引\n拨开云雾见朝阳', type: '中下', divination: '乌云盖月', zodiac: '寅虎', home: '防七星杀', year: '乌云盖月', business: '谨慎', marriage: '难成', wish: '贵人指引'},
+            {num: 32, title: '袁术称帝', poem: '众星侵月暗无光\n日落斜西路渺茫\n妄自尊大遭天谴\n身败名裂祸临身', type: '中下', divination: '众星侵月', zodiac: '丑牛', home: '防祸殃', year: '众星侵月', business: '亏本', marriage: '难成', wish: '勿妄自尊大'},
+            {num: 33, title: '赵子龙救阿斗', poem: '蛟龙得雨跃龙门\n宝剑出匣耀光辉\n千军万马齐拥护\n救主功劳万古存', type: '上上', divination: '蛟龙得雨', zodiac: '子鼠', home: '平安', year: '蛟龙得雨', business: '大利', marriage: '美满', wish: '救主成功'},
+            {num: 34, title: '孙膑刖足被害', poem: '病龙行雨泽不周\n空鱼折足难遨游\n若得良医来救治\n拨开云雾见青天', type: '中平', divination: '病龙行雨', zodiac: '亥猪', home: '防疾病', year: '病龙行雨', business: '平稳', marriage: '迟成', wish: '良医救治'},
+            {num: 35, title: '刘皇叔过江招亲', poem: '金鸡报喜福门开\n金雉衔赦喜洋洋\n贵人指引前程路\n洞房花烛乐未央', type: '上上', divination: '金鸡报喜', zodiac: '戌狗', home: '喜气', year: '金鸡报喜', business: '大利', marriage: '洞房花烛', wish: '贵人扶助'},
+            {num: 36, title: '文王遇凤鸣', poem: '如鱼化龙跃龙门\n凿石见金喜临门\n贵人指引前程路\n步步高升做贵人', type: '上上', divination: '如鱼化龙', zodiac: '酉鸡', home: '昌盛', year: '如鱼化龙', business: '大利', marriage: '美满', wish: '凿石见金'},
+            {num: 37, title: '楚项羽困乌江自刎', poem: '楚汉争雄势已休\n行船失楫路难游\n八千子弟皆离散\n自刎乌江恨难收', type: '下下', divination: '行船失楫', zodiac: '申猴', home: '防灭顶', year: '行船失楫', business: '破产', marriage: '难成', wish: '宜放弃'},
+            {num: 38, title: '哪咤出身后为神', poem: '进身显达喜气生\n大器晚成做神明\n脚踏风火轮飞舞\n威震四海显威名', type: '上上', divination: '进身显达', zodiac: '未羊', home: '显达', year: '进身显达', business: '大利', marriage: '美满', wish: '大器晚成'},
+            {num: 39, title: '司马懿入葫芦谷', poem: '白虎占度险象生\n久客他乡思故里\n若不早归安身地\n恐遭火焚祸临身', type: '下下', divination: '白虎占度', zodiac: '午马', home: '防火焚', year: '白虎占度', business: '艰难', marriage: '难成', wish: '宜早归'},
+            {num: 40, title: '夏国美进场', poem: '桃李芳菲满庭芳\n剑射斗牛耀光芒\n贵人指引前程路\n一举成名天下扬', type: '上上', divination: '桃李芳菲', zodiac: '巳蛇', home: '兴旺', year: '桃李芳菲', business: '大利', marriage: '美满', wish: '一举成名'},
+            {num: 41, title: '姜承祖遇害', poem: '落花流水去无情\n螳螂捕蝉祸临身\n若得贵人来搭救\n拨开云雾见青天', type: '中平', divination: '落花流水', zodiac: '辰龙', home: '防火厄', year: '落花流水', business: '平稳', marriage: '迟成', wish: '贵人搭救'},
+            {num: 42, title: '唐天子得国公', poem: '如鱼得水跃龙门\n囚人遇赦喜临门\n贵人指引前程路\n步步高升做国公', type: '上上', divination: '如鱼得水', zodiac: '卯兔', home: '喜庆', year: '如鱼得水', business: '大利', marriage: '美满', wish: '囚人遇赦'},
+            {num: 43, title: '仙姬送子', poem: '谋望遂心喜洋洋\n蛟龙得雨跃龙门\n仙姬送子添福寿\n门庭兴旺福满堂', type: '上上', divination: '谋望遂心', zodiac: '寅虎', home: '添丁', year: '谋望遂心', business: '大利', marriage: '美满', wish: '仙姬送子'},
+            {num: 44, title: '孙策怒斩于吉', poem: '乌云盖月暗无光\n沙里淘金枉费心\n若听旁人闲言语\n反惹是非起祸殃', type: '中平', divination: '乌云盖月', zodiac: '丑牛', home: '防是非', year: '乌云盖月', business: '平稳', marriage: '难成', wish: '勿听闲言'},
+            {num: 45, title: '罗成娶妻', poem: '万物萌芽发新苗\n蟾宫折桂喜临门\n洞房花烛乐未央\n福禄双全福满堂', type: '上上', divination: '万物萌芽', zodiac: '子鼠', home: '福禄双全', year: '万物萌芽', business: '大利', marriage: '洞房花烛', wish: '蟾宫折桂'},
+            {num: 46, title: '刘邦斩白蛇', poem: '恶星占身祸临身\n新月朦胧暗无光\n若得贵人来搭救\n拨开云雾见青天', type: '下下', divination: '恶星占身', zodiac: '亥猪', home: '防祸灾', year: '恶星占身', business: '亏本', marriage: '难成', wish: '贵人搭救'},
+            {num: 47, title: '许宁祖平番', poem: '密云不雨润无声\n雨湿桃腮喜洋洋\n若得贵人来指引\n前程万里任逍遥', type: '中平', divination: '密云不雨', zodiac: '戌狗', home: '平安', year: '密云不雨', business: '平稳', marriage: '迟成', wish: '贵人指引'},
+            {num: 48, title: '黄野仁遇仙', poem: '金蝉脱壳喜洋洋\n九转丹成做神仙\n脚踏祥云登仙路\n福寿双全乐无边', type: '大吉', divination: '金蝉脱壳', zodiac: '酉鸡', home: '福寿双全', year: '金蝉脱壳', business: '大利', marriage: '美满', wish: '九转丹成'},
+            {num: 49, title: '孟姜女哭倒长城', poem: '风扫落叶去无情\n柳絮遭风飘无定\n若问前程凶与吉\n安分守己免祸灾', type: '下下', divination: '风扫落叶', zodiac: '申猴', home: '防灾祸', year: '风扫落叶', business: '亏本', marriage: '难成', wish: '安分守己'},
+            {num: 50, title: '唐僧取经', poem: '乌云盖月暗无光\n禅门出法喜洋洋\n历经九九八十一\n取得真经返大唐', type: '中平', divination: '乌云盖月', zodiac: '未羊', home: '平安', year: '乌云盖月', business: '平稳', marriage: '迟成', wish: '历经磨难成正果'},
+            {num: 51, title: '全福签', poem: '不成转喜福门开\n逢凶化吉乐开怀\n千灾万祸皆消散\n福禄寿禧喜自来', type: '全福', divination: '不成转喜', zodiac: '午马', home: '五福临门', year: '不成转喜', business: '大利', marriage: '美满', wish: '逢凶化吉'}
+        ];
+
+        let currentSign = null;
+        let userData = null;
+
+        // 页面加载时检查本地存储
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('xuanwushan_user');
+            if (saved) {
+                userData = JSON.parse(saved);
+            }
+        });
+
+        // 表单提交
+        document.getElementById('discipleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 清除之前的错误提示
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+            
+            // 获取表单数据
+            const name = document.getElementById('name').value.trim();
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const address = document.getElementById('address').value.trim();
+            const birthday = document.getElementById('birthday').value;
+            
+            // 验证
+            let isValid = true;
+            
+            if (!name) {
+                document.getElementById('nameError').classList.add('show');
+                document.getElementById('name').focus();
+                isValid = false;
+            }
+            
+            if (!address) {
+                document.getElementById('addressError').classList.add('show');
+                if (isValid) document.getElementById('address').focus();
+                isValid = false;
+            }
+            
+            if (!birthday) {
+                document.getElementById('birthdayError').classList.add('show');
+                if (isValid) document.getElementById('birthday').focus();
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // 保存用户数据
+            userData = { name, gender, address, birthday };
+            localStorage.setItem('xuanwushan_user', JSON.stringify(userData));
+            
+            // 显示加载动画
+            showLoading();
+            
+            // 延迟跳转到抽签页
+            setTimeout(() => {
+                hideLoading();
+                showSignPage();
+            }, 1500);
+        });
+
+        // 显示抽签页
+        function showSignPage() {
+            document.getElementById('formPage').classList.remove('active');
+            document.getElementById('signPage').classList.add('active');
+            
+            // 显示用户信息
+            const info = `弟子 <strong>${userData.name}</strong>，${userData.gender}，现居 <strong>${userData.address}</strong>，生于 <strong>${userData.birthday}</strong>，诚心祈福`;
+            document.getElementById('userInfo').innerHTML = info;
+            
+            // 隐藏之前的签文
+            document.getElementById('resultScroll').classList.remove('show');
+        }
+
+        // 修改信息
+        function editInfo() {
+            showLoading();
+            setTimeout(() => {
+                hideLoading();
+                document.getElementById('signPage').classList.remove('active');
+                document.getElementById('formPage').classList.add('active');
+                
+                // 填充已保存的信息
+                if (userData) {
+                    document.getElementById('name').value = userData.name;
+                    document.querySelector(`input[name="gender"][value="${userData.gender}"]`).checked = true;
+                    document.getElementById('address').value = userData.address;
+                    document.getElementById('birthday').value = userData.birthday;
+                }
+            }, 800);
+        }
+
+        // 抽签
+        function drawSign() {
+            const btn = document.getElementById('shakeBtn');
+            const container = document.getElementById('stickContainer');
+            const resultScroll = document.getElementById('resultScroll');
+            
+            btn.disabled = true;
+            resultScroll.classList.remove('show');
+            container.classList.add('shake');
+            
+            // 播放摇签音效（可选）
+            // playSound('shake');
+            
+            setTimeout(() => {
+                container.classList.remove('shake');
+                
+                // 随机抽取一签
+                currentSign = signs[Math.floor(Math.random() * signs.length)];
+                displaySign(currentSign);
+                
+                resultScroll.classList.add('show');
+                btn.disabled = false;
+                
+                // 滚动到结果
+                setTimeout(() => {
+                    resultScroll.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }, 1500);
+        }
+
+        // 显示签文
+        function displaySign(sign) {
+            document.getElementById('signNumber').textContent = `第 ${sign.num} 签`;
+            document.getElementById('signTitle').textContent = sign.title;
+            document.getElementById('signType').textContent = `吉凶：${sign.type}`;
+            document.getElementById('signZodiac').textContent = `生肖：${sign.zodiac}`;
+            document.getElementById('signPoem').textContent = sign.poem;
+            document.getElementById('signDivination').textContent = `卦象：${sign.divination}`;
+            document.getElementById('fortuneHome').textContent = sign.home;
+            document.getElementById('fortuneYear').textContent = sign.year;
+            document.getElementById('fortuneBusiness').textContent = sign.business;
+            document.getElementById('fortuneMarriage').textContent = sign.marriage;
+            document.getElementById('fortuneWish').textContent = sign.wish;
+        }
+
+        // 保存签文
+        function saveSign() {
+            if (!currentSign || !userData) return;
+            
+            showLoading();
+            
+            setTimeout(() => {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = 1000;
+                canvas.height = 1600;
+                
+                // 背景渐变
+                const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+                gradient.addColorStop(0, '#8B0000');
+                gradient.addColorStop(0.5, '#DC143C');
+                gradient.addColorStop(1, '#B22222');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // 白色卡片
+                ctx.fillStyle = 'rgba(255, 248, 240, 0.98)';
+                ctx.fillRect(50, 50, 900, 1500);
+                
+                // 金色边框
+                ctx.strokeStyle = '#FFD700';
+                ctx.lineWidth = 8;
+                ctx.strokeRect(50, 50, 900, 1500);
+                
+                // 标题
+                ctx.fillStyle = '#8B0000';
+                ctx.font = 'bold 48px KaiTi, serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('2026年玄武山佛祖在线灵签', 500, 130);
+                
+                // 用户信息
+                ctx.font = '24px SimSun, serif';
+                ctx.fillStyle = '#333';
+                ctx.fillText(`弟子 ${userData.name}，${userData.gender}，现居 ${userData.address}`, 500, 180);
+                ctx.fillText(`生于 ${userData.birthday}，诚心祈福`, 500, 220);
+                
+                // 签号
+                ctx.fillStyle = '#DC143C';
+                ctx.font = 'bold 52px KaiTi, serif';
+                ctx.fillText(`第 ${currentSign.num} 签`, 500, 300);
+                
+                // 签题
+                ctx.fillStyle = '#8B0000';
+                ctx.font = 'bold 36px KaiTi, serif';
+                ctx.fillText(currentSign.title, 500, 360);
+                
+                // 吉凶和生肖
+                ctx.font = 'bold 28px KaiTi, serif';
+                ctx.fillText(`${currentSign.type} · ${currentSign.zodiac}`, 500, 410);
+                
+                // 签诗
+                ctx.fillStyle = '#8B0000';
+                ctx.font = '32px KaiTi, serif';
+                const poemLines = currentSign.poem.split('\n');
+                let y = 480;
+                poemLines.forEach(line => {
+                    ctx.fillText(line, 500, y);
+                    y += 50;
+                });
+                
+                // 卦象
+                y += 30;
+                ctx.fillStyle = '#DC143C';
+                ctx.font = 'bold 28px KaiTi, serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('卦象解析', 100, y);
+                
+                y += 40;
+                ctx.fillStyle = '#333';
+                ctx.font = '24px SimSun, serif';
+                ctx.fillText(`卦象：${currentSign.divination}`, 100, y);
+                
+                // 详细解签
+                y += 60;
+                ctx.fillStyle = '#DC143C';
+                ctx.font = 'bold 28px KaiTi, serif';
+                ctx.fillText('详细解签', 100, y);
+                
+                y += 50;
+                ctx.fillStyle = '#333';
+                ctx.font = '24px SimSun, serif';
+                ctx.fillText(`家宅：${currentSign.home}`, 100, y);
+                y += 45;
+                ctx.fillText(`岁君：${currentSign.year}`, 100, y);
+                y += 45;
+                ctx.fillText(`生意：${currentSign.business}`, 100, y);
+                y += 45;
+                ctx.fillText(`婚姻：${currentSign.marriage}`, 100, y);
+                y += 45;
+                ctx.fillText(`谋望：${currentSign.wish}`, 100, y);
+                
+                // 底部
+                y += 80;
+                ctx.fillStyle = '#8B0000';
+                ctx.font = 'bold 26px KaiTi, serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('玄武山元山寺 · 佛祖灵签 · 诚心则灵', 500, y);
+                
+                // 下载
+                hideLoading();
+                const link = document.createElement('a');
+                link.download = `玄武山佛祖灵签_第${currentSign.num}签_${userData.name}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }, 1000);
+        }
+
+        // 显示/隐藏加载动画
+        function showLoading() {
+            document.getElementById('loading').classList.add('show');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').classList.remove('show');
+        }
+
+        // 音效播放（可选功能）
+        function playSound(type) {
+            // 这里可以添加音效播放逻辑
+            // const audio = new Audio(`sounds/${type}.mp3`);
+            // audio.play();
+        }
+    </script>
+</body>
+</html>
